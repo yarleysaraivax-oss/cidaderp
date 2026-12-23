@@ -1,0 +1,16 @@
+name: compilar
+on: [push, workflow_dispatch]
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl.exe -fL -o omp.zip https://github.com/openmultiplayer/open.mp/releases/latest/download/open.mp-win-x86.zip
+          Expand-Archive omp.zip omp
+          $pawn = (Get-ChildItem omp -Recurse -Filter pawncc.exe)[0]
+          & $pawn.FullName cidaderp.pwn "-i$($pawn.DirectoryName)\include" -ocidaderp.amx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cidaderp
+          path: cidaderp.amx
